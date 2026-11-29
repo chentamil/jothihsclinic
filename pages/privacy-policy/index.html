@@ -758,7 +758,9 @@
 
         <hr style="border-color: rgba(255,255,255,0.2);">
         <div class="text-center p-4">
-            <p class="mb-0">All rights reserved © 2026 Jothi Heart & Skin Clinic</p>
+            <p class="mb-0">All rights reserved © 2026 Jothi Heart & Skin Clinic | Site designed &amp; maintained by
+                <a href="https://www.achabazar.com/pages/hospital-clinic-package/?utm_source=www.jothiheartandskin.com&utm_medium=referral&utm_campaign=website_credit" class="text-white text-decoration-none fw-bold" target="_blank" rel="noopener noreferrer">Maharaja Retail</a>
+            </p>
         </div>
     </div>
 
@@ -773,8 +775,8 @@
     <style>
         .whatsapp-float {
             position: fixed;
-            right: 22px;
-            bottom: 22px;
+            left: 62px;
+            bottom: 15px;
             z-index: 1040;
             display: flex;
             align-items: center;
@@ -825,6 +827,675 @@
     });
     </script>
 
+  <!-- chatbot -->
+<section id="chatbot" class="py-5 bg-light text-center">
+  <style>
+    :root {
+      /* --clinic-navy1: #09243a;
+      --clinic-blue1: #0877dd;
+      --clinic-teal1: #18b8a6; */
+      --clinic-navy1: #dc3545;
+      --clinic-blue1: #dc3545;
+      --clinic-teal1: #dc3545;
+      --clinic-text1: #294454;
+      --clinic-muted1: #738895;
+      --clinic-border1: #e4edf1;
+      --clinic-soft1: #f1f8fa;
+    }
+
+    .clinic-bot-launcher {
+      position: fixed;
+      z-index: 1050;
+      right: 24px;
+      bottom: 24px;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 21px;
+      color: #fff;
+      background: linear-gradient(145deg, var(--clinic-teal1), var(--clinic-blue1));
+      box-shadow: 0 14px 38px rgba(8, 100, 170, .32);
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform .2s ease;
+    }
+
+    .clinic-bot-launcher:hover {
+      transform: translateY(-3px);
+    }
+
+    .clinic-bot-launcher:focus-visible,
+    .clinic-bot-panel button:focus-visible,
+    .clinic-bot-panel a:focus-visible {
+      outline: 3px solid #ffce62;
+      outline-offset: 3px;
+    }
+
+    .clinic-bot-pulse {
+      position: absolute;
+      inset: -5px;
+      border: 1px solid rgba(24, 184, 166, .55);
+      border-radius: 25px;
+      pointer-events: none;
+      animation: bot-pulse 2.1s infinite;
+    }
+
+    @keyframes bot-pulse {
+      0% {
+        transform: scale(.94);
+        opacity: .7;
+      }
+
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .clinic-bot-panel {
+      position: fixed;
+      z-index: 1049;
+      right: 24px;
+      bottom: 100px;
+      width: min(390px, calc(100vw - 32px));
+      height: min(610px, calc(100dvh - 125px));
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 24px 80px rgba(4, 25, 43, .24);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .clinic-bot-panel.is-open {
+      display: flex;
+      animation: bot-in .2s ease-out;
+    }
+
+    @keyframes bot-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .clinic-bot-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      color: #fff;
+      /* background: linear-gradient(105deg, var(--clinic-navy1), #0c5570); */
+      background: linear-gradient(105deg, #09243a, #0c5570);
+    }
+
+    .clinic-bot-avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #a8fff0;
+      background: rgba(255, 255, 255, .13);
+      font-size: 1.3rem;
+    }
+
+    .clinic-bot-title strong {
+      display: block;
+      font-size: .93rem;
+    }
+
+    .clinic-bot-title small {
+      color: rgba(255, 255, 255, .73);
+      font-size: .75rem;
+    }
+
+    .clinic-bot-online {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: #5be2a5;
+    }
+
+    .clinic-bot-close {
+      margin-left: auto;
+      padding: 5px 7px;
+      border: 0;
+      color: white;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .clinic-bot-chat {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 16px;
+      background: #fff;
+      scroll-behavior: smooth;
+    }
+
+    .clinic-bot-row {
+      display: flex;
+      margin-bottom: 11px;
+    }
+
+    .clinic-bot-row.user {
+      justify-content: flex-end;
+    }
+
+    .clinic-bot-bubble {
+      max-width: 90%;
+      padding: 11px 13px;
+      border-radius: 4px 15px 15px 15px;
+      color: var(--clinic-text1);
+      background: var(--clinic-soft1);
+      font-size: .84rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .clinic-bot-row.user .clinic-bot-bubble {
+      border-radius: 15px 4px 15px 15px;
+      color: #fff;
+      background: linear-gradient(120deg, #0877dd, #168fb8);
+    }
+
+    .clinic-bot-bubble a {
+      color: #087f91;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .clinic-bot-options {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .clinic-bot-option {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--clinic-border1);
+      border-radius: 11px;
+      color: #234557;
+      background: #fff;
+      font-size: .8rem;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .clinic-bot-option:hover {
+      transform: translateY(-1px);
+      border-color: var(--clinic-teal1);
+      background: #f1fffc;
+    }
+
+    .clinic-bot-option i {
+      width: 20px;
+      margin-right: 5px;
+      color: #087f91;
+    }
+
+    .clinic-bot-typing {
+      display: inline-flex;
+      gap: 4px;
+      padding: 11px 13px;
+      border-radius: 4px 15px 15px 15px;
+      background: var(--clinic-soft1);
+    }
+
+    .clinic-bot-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7794a1;
+      animation: typing 1s infinite ease-in-out;
+    }
+
+    .clinic-bot-typing span:nth-child(2) {
+      animation-delay: .15s;
+    }
+
+    .clinic-bot-typing span:nth-child(3) {
+      animation-delay: .3s;
+    }
+
+    @keyframes typing {
+
+      0%,
+      60%,
+      100% {
+        opacity: .45;
+        transform: translateY(0);
+      }
+
+      30% {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+    }
+
+    .clinic-bot-footer {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border-top: 1px solid #edf1f4;
+      color: var(--clinic-muted1);
+      background: #fff;
+      font-size: .69rem;
+      line-height: 1.5;
+    }
+
+    .clinic-bot-footer a {
+      color: #087f91;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 575.98px) {
+      .clinic-bot-launcher {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .clinic-bot-panel {
+        right: 16px;
+        bottom: 90px;
+        height: min(610px, calc(100dvh - 110px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    .clinic-bot-launcher {
+      animation: bot-jump 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bot-jump {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      86% {
+        transform: translateY(-8px);
+      }
+
+      92% {
+        transform: translateY(0);
+      }
+
+      96% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .clinic-bot-typing {
+      align-items: center;
+    }
+
+    .clinic-bot-typing .typing-label {
+      margin-left: 5px;
+      color: var(--clinic-muted1);
+      font-size: .72rem;
+    }
+  </style>
+  </head>
+
+  <button class="clinic-bot-launcher" id="clinicBotLauncher" type="button" aria-label="Open clinic assistant"
+    aria-controls="clinicBotPanel" aria-expanded="false">
+    <span class="clinic-bot-pulse" aria-hidden="true"></span>
+    <i class="bi bi-robot" aria-hidden="true"></i>
+  </button>
+
+  <section class="clinic-bot-panel" id="clinicBotPanel" role="dialog"
+    aria-label="Jothi Heart and Skin Clinic virtual assistant" aria-modal="false">
+
+    <header class="clinic-bot-header">
+      <div class="clinic-bot-avatar" aria-hidden="true">
+        <i class="bi bi-heart-pulse"></i>
+      </div>
+
+      <div class="clinic-bot-title">
+        <strong>Jothi Clinic Assistant</strong>
+        <small><span class="clinic-bot-online"></span>Virtual patient support</small>
+      </div>
+
+      <button class="clinic-bot-close" id="clinicBotClose" type="button" aria-label="Close chat">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="clinic-bot-chat" id="clinicBotChat" aria-live="polite" aria-relevant="additions"></div>
+
+    <footer class="clinic-bot-footer">
+      General information only. Not medical or emergency advice.
+      <br>
+      <a href="tel:+919080442303"><i class="bi bi-telephone me-1"></i>+91 90804 42303</a>
+      <span class="mx-1">·</span>
+      <a href="mailto:ssdermcardio@gmail.com">Email the clinic</a>
+    </footer>
+  </section>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const launcher = document.getElementById("clinicBotLauncher");
+      const panel = document.getElementById("clinicBotPanel");
+      const closeButton = document.getElementById("clinicBotClose");
+      const chat = document.getElementById("clinicBotChat");
+
+      const appointmentUrl = "https://www.jothiheartandskin.com/pages/appointment/";
+      const phoneNumber = "+919080442303";
+      const whatsappNumber = "919080442303";
+
+      const page = (slug) =>
+        `https://www.jothiheartandskin.com/pages/${slug}/`;
+
+      const flows = {
+        start: {
+          message: "Hi! 👋 Welcome to Jothi Heart & Skin Clinic. What can I help you with today?",
+          options: [
+            ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
+            ["<i class='bi bi-heart-pulse'></i>Cardiology services", "cardiology"],
+            ["<i class='bi bi-stars'></i>Skin & aesthetic services", "skin"],
+            ["<i class='bi bi-person-hearts'></i>Hair treatments", "hair"],
+            ["<i class='bi bi-person-badge'></i>Meet our doctors", "doctors"],
+            ["<i class='bi bi-geo-alt'></i>Location & contact", "contact"]
+          ]
+        },
+
+        cardiology: {
+          message: "Our cardiology services include consultations and diagnostic tests. Select a service to view its information page.",
+          options: [
+            ["<i class='bi bi-person-heart'></i>Cardiology consultation", "link:cardiology-consultation"],
+            ["<i class='bi bi-activity'></i>ECG", "link:ecg"],
+            ["<i class='bi bi-heart-pulse'></i>Echocardiogram (ECHO)", "link:echocardiogram"],
+            ["<i class='bi bi-speedometer2'></i>Treadmill test (TMT)", "link:treadmill-test"],
+            ["<i class='bi bi-watch'></i>Holter monitoring", "link:holter-monitoring"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        skin: {
+          message: "Explore our dermatology and aesthetic service pages. For advice on which treatment may be appropriate, please consult the clinic.",
+          options: [
+            ["<i class='bi bi-droplet'></i>HydraFacial", "link:hydrafacial"],
+            ["<i class='bi bi-brightness-high'></i>Pico laser & carbon peel", "link:pico-laser-carbon-peel"],
+            ["<i class='bi bi-stars'></i>Microneedling", "link:microneedling"],
+            ["<i class='bi bi-moisture'></i>Chemical peeling", "link:chemical-peeling"],
+            ["<i class='bi bi-scissors'></i>Tattoo & mole removal", "link:tattoo-mole-removal"],
+            ["<i class='bi bi-sun'></i>Laser hair removal", "link:laser-hair-removal"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        hair: {
+          message: "Learn more about the clinic’s hair treatment options. A clinician can discuss suitability and availability with you.",
+          options: [
+            ["<i class='bi bi-droplet-half'></i>GFC hair therapy", "link:gfc-hair-therapy"],
+            ["<i class='bi bi-person'></i>PRP hair treatment", "link:prp-hair-treatment"],
+            ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        appointment: {
+          message: "You can submit an appointment request online. Choose a preferred date and time on the clinic’s appointment page. The clinic team will contact you to confirm availability.",
+          options: [
+            ["<i class='bi bi-box-arrow-up-right'></i>Open appointment page", "open-appointment"],
+            ["<i class='bi bi-telephone'></i>Call the clinic", "call"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        doctors: {
+          message: "Our doctors include Dr. D. Suresh, Consultant Interventional Cardiologist, and Dr. R. Sivayogana, Dermatologist & Cosmetologist. View their profiles and clinic information on the doctors page.",
+          options: [
+            ["<i class='bi bi-box-arrow-up-right'></i>View our doctors", "link:our-doctors"],
+            ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        contact: {
+          message: "Jothi Heart & Skin Clinic is at No. 13, Sangupani Vinayagar Kovil Street, near the Bus Stand, Kanchipuram, Tamil Nadu 631502. Choose how you’d like to contact or find us.",
+          options: [
+            ["<i class='bi bi-telephone'></i>Call +91 90804 42303", "call"],
+            ["<i class='bi bi-whatsapp'></i>Message on WhatsApp", "whatsapp"],
+            ["<i class='bi bi-map'></i>Get directions", "map"],
+            ["<i class='bi bi-clock'></i>Clinic hours", "hours"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        },
+
+        hours: {
+          message: "The clinic hours previously provided for this bot are Monday to Saturday, 5:30 pm–9:30 pm, and Sunday, 9:00 am–12:00 pm. Please call the clinic to confirm current availability.",
+          options: [
+            ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
+            ["<i class='bi bi-telephone'></i>Call the clinic", "call"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]
+        }
+      };
+
+      let started = false;
+      let replyTimer;
+
+      function scrollToBottom() {
+        requestAnimationFrame(() => {
+          chat.scrollTop = chat.scrollHeight;
+        });
+      }
+
+      function addMessage(text, sender = "bot") {
+        const row = document.createElement("div");
+        row.className = `clinic-bot-row ${sender}`;
+
+        const bubble = document.createElement("div");
+        bubble.className = "clinic-bot-bubble";
+        bubble.textContent = text;
+
+        row.appendChild(bubble);
+        chat.appendChild(row);
+        scrollToBottom();
+      }
+
+      function addBotHTML(html) {
+        const row = document.createElement("div");
+        row.className = "clinic-bot-row";
+
+        const bubble = document.createElement("div");
+        bubble.className = "clinic-bot-bubble";
+        bubble.innerHTML = html;
+
+        row.appendChild(bubble);
+        chat.appendChild(row);
+        scrollToBottom();
+      }
+
+      function addTyping() {
+        const row = document.createElement("div");
+        row.className = "clinic-bot-row";
+        row.id = "clinicBotTyping";
+
+        const typing = document.createElement("div");
+        typing.className = "clinic-bot-typing";
+        typing.setAttribute("aria-label", "Assistant is typing");
+        typing.innerHTML = '<span></span><span></span><span></span><small class="typing-label">Typing...</small>';
+
+        row.appendChild(typing);
+        chat.appendChild(row);
+        scrollToBottom();
+      }
+
+      function showOptions(options) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "clinic-bot-options";
+
+        options.forEach(([label, action]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "clinic-bot-option";
+          button.innerHTML = label;
+          button.addEventListener("click", () => handleAction(action, button.textContent.trim()));
+          wrapper.appendChild(button);
+        });
+
+        chat.appendChild(wrapper);
+        scrollToBottom();
+      }
+
+      function showFlow(name, withTyping = true) {
+        const selectedFlow = flows[name];
+        if (!selectedFlow) return;
+
+        const render = () => {
+          document.getElementById("clinicBotTyping")?.remove();
+          addBotHTML(selectedFlow.message);
+          showOptions(selectedFlow.options);
+        };
+
+        window.clearTimeout(replyTimer);
+
+        if (withTyping) {
+          addTyping();
+          replyTimer = window.setTimeout(render, 1000);
+        } else {
+          render();
+        }
+      }
+
+      function handleAction(action, label) {
+        addMessage(label, "user");
+
+        if (action === "open-appointment") {
+          addBotHTML(`Opening the appointment page. If it does not open automatically, <a href="${appointmentUrl}" target="_blank" rel="noopener noreferrer">click here to request an appointment</a>.`);
+          window.open(appointmentUrl, "_blank", "noopener,noreferrer");
+          showOptions([
+            ["<i class='bi bi-telephone'></i>Call the clinic", "call"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]);
+          return;
+        }
+
+        if (action.startsWith("link:")) {
+          const slug = action.slice(5);
+          const url = page(slug);
+          addBotHTML(`Here’s the clinic information page: <a href="${url}" target="_blank" rel="noopener noreferrer">View ${label}</a>.`);
+          showOptions([
+            ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
+            ["<i class='bi bi-arrow-left'></i>Back to services", slug.includes("hair") ? "hair" : slug.includes("laser") || slug.includes("hydra") || slug.includes("peel") || slug.includes("microneedling") || slug.includes("removal") ? "skin" : "cardiology"],
+            ["<i class='bi bi-house'></i>Main menu", "start"]
+          ]);
+          return;
+        }
+
+        if (action === "call") {
+          addBotHTML(`Call the clinic at <a href="tel:${phoneNumber}">+91 90804 42303</a>.`);
+          showOptions([
+            ["<i class='bi bi-calendar2-check'></i>Book online", "open-appointment"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]);
+          return;
+        }
+
+        if (action === "whatsapp") {
+          const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello, I would like to contact Jothi Heart & Skin Clinic.")}`;
+          addBotHTML(`You can message the clinic on <a href="${url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.`);
+          showOptions([
+            ["<i class='bi bi-calendar2-check'></i>Book online", "open-appointment"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]);
+          return;
+        }
+
+        if (action === "map") {
+          const mapUrl = "https://www.google.com/maps/search/?api=1&query=Jothi+Heart+%26+Skin+Clinic+Kanchipuram";
+          addBotHTML(`Open <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps directions</a> to the clinic.`);
+          showOptions([
+            ["<i class='bi bi-telephone'></i>Call the clinic", "call"],
+            ["<i class='bi bi-arrow-left'></i>Main menu", "start"]
+          ]);
+          return;
+        }
+
+        showFlow(action);
+      }
+
+      function openBot() {
+        panel.classList.add("is-open");
+        launcher.setAttribute("aria-expanded", "true");
+
+        if (!started) {
+          started = true;
+          showFlow("start", true);
+        }
+
+        closeButton.focus();
+      }
+
+      function closeBot() {
+        panel.classList.remove("is-open");
+        launcher.setAttribute("aria-expanded", "false");
+        launcher.focus();
+      }
+
+      launcher.addEventListener("click", () => {
+        panel.classList.contains("is-open") ? closeBot() : openBot();
+      });
+
+      closeButton.addEventListener("click", closeBot);
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && panel.classList.contains("is-open")) {
+          closeBot();
+        }
+      });
+
+      document.addEventListener("click", event => {
+        if (
+          panel.classList.contains("is-open") &&
+          !panel.contains(event.target) &&
+          !launcher.contains(event.target)
+        ) {
+          panel.classList.remove("is-open");
+          launcher.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+</section>
+<!-- chatbot ends--> 
 
 
 </body>
