@@ -200,7 +200,7 @@
 
         <!-- above is navbar,below is offcanvas for mobiles -->
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="Toggle navigation menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -1659,7 +1659,7 @@ section#ratingspecs {
     <div class="row">
       <div class="col-12 text-center mb-4">
         <h3>Our Doctors</h3>
-        <h6>Dedicated to Healing, Caring, and Excellence</h6>
+        <h4>Dedicated to Healing, Caring, and Excellence</h4>
       </div>
     </div>
 
@@ -1832,17 +1832,34 @@ section#ratingspecs {
 </section>
 
 <style>
-    #testimonialCarousel .carousel-indicators [data-bs-target]{
+    #testimonialCarousel .carousel-indicators button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+}
+
+#testimonialCarousel .carousel-indicators button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background-color: #999;
     opacity: 0.5;
-    margin: 0 4px;
 }
 
-#testimonialCarousel .carousel-indicators .active{
-    background-color: #000; 
+#testimonialCarousel .carousel-indicators button.active::after {
+    background-color: #000;
     opacity: 1;
     width: 7px;
     height: 7px;
@@ -2007,7 +2024,7 @@ section#ratingspecs {
         <div class="container">
             <h2>Visit Us</h2>
             <h3><strong> Jothi Heart & Skin Clinic </strong></h3>
-            <p><a href="https://www.google.com/maps/dir//Jothi+Heart+%26+Skin+Clinic,+13,+Sangupani+Vinayagar+Koil+St,+near+Bus+Stand,+Kanchipuram,+Tamil+Nadu+631502/@12.8410193,79.7004432" target="_blank" class="text-decoration-none">
+            <p><a href="https://www.google.com/maps/dir//Jothi+Heart+%26+Skin+Clinic,+13,+Sangupani+Vinayagar+Koil+St,+near+Bus+Stand,+Kanchipuram,+Tamil+Nadu+631502/@12.8410193,79.7004432" target="_blank" class="text-decoration-none" aria-label="Get directions to Jothi Heart & Skin Clinic at No. 13, Sangupani Vinayagar Kovil Street,Near Bus Stand, Kanchipuram, TN 631502">
                 <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>
                 <span class="text-dark">No. 13, Sangupani Vinayagar Kovil Street,Near Bus Stand, Kanchipuram, TN 631502.</span>
                 <br><small>Get Directions</small><i class="bi bi-box-arrow-up-right ms-1"></i></p>
