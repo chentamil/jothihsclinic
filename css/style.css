@@ -423,10 +423,32 @@ footer a:hover {
 
 
 
+/* Skip to content link */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    top: auto;
+}
+.skip-to-content:focus {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: auto;
+    height: auto;
+    padding: 10px 20px;
+    background: #000;
+    color: #fff;
+    z-index: 10000;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
 /* ==================================================
    JOTHI HEART & SKIN CLINIC
    Professional Design System
-   Bootstrap 5.2.3 compatible 
+   Bootstrap 5.2.3 compatible
    26-10-2026
 ================================================== */
 
